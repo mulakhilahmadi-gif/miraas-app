@@ -18,7 +18,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21' # دلته 21 ته بدل شو
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -36,7 +36,8 @@ jobs:
           cordova create miraas com.obida.miraas Miraas
           cd miraas
           cordova platform add android@13.0.0
-          cp ../miraas-book-app*.html www/index.html
+          # دلته ډاډ ترلاسه کړئ چې یوازې یو فایل شتون لري
+          cp ../miraas-book-app.html www/index.html 
           cordova build android
 
       - name: Save APK
