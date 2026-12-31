@@ -33,7 +33,9 @@ jobs:
           cordova create miraas com.obida.miraas Miraas
           cd miraas
           cordova platform add android@13.0.0
-          cp ../miraas-book-app.html www/index.html
+          HTML_FILE=$(find .. -maxdepth 2 -name "*.html" ! -path "../miraas/*" | head -n 1)
+          echo "Copying $HTML_FILE to www/index.html"
+          cp "$HTML_FILE" www/index.html
           cordova build android
 
       - name: Save APK
@@ -41,3 +43,4 @@ jobs:
         with:
           name: Miraas-APK
           path: miraas/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+
