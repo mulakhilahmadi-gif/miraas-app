@@ -18,15 +18,12 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21' # دلته 21 ته بدل شو
+          java-version: '21'
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: Setup Android
-        uses: android-actions/setup-android@v3
 
       - name: Install Cordova
         run: npm install -g cordova
@@ -36,8 +33,7 @@ jobs:
           cordova create miraas com.obida.miraas Miraas
           cd miraas
           cordova platform add android@13.0.0
-          # دلته ډاډ ترلاسه کړئ چې یوازې یو فایل شتون لري
-          cp ../miraas-book-app.html www/index.html 
+          cp ../miraas-book-app.html www/index.html
           cordova build android
 
       - name: Save APK
